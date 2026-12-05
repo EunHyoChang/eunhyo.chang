@@ -1,0 +1,57 @@
+<!-- 사이드바 카테고리 목록: 글의 categories 첫 번째 값이 상위, 두 번째 값이 하위 카테고리 -->
+{% assign sorted_categories = site.categories | sort %}
+{% if sorted_categories.size > 0 %}
+  <div class="sidebar-categories">
+    <p class="sidebar-cat-heading">카테고리</p>
+    <ul>
+      {% for category in sorted_categories %}
+        {% assign category_name = category[0] %}
+        {% assign posts_of_category = category[1] %}
+        {% assign first_post = posts_of_category | first %}
+        {% if first_post.categories[0] == category_name %}
+          {% assign sub_categories = '' | split: '' %}
+          {% for post in posts_of_category %}
+            {% if post.categories[0] == category_name and post.categories[1] %}
+              {% assign sub_categories = sub_categories | push: post.categories[1] %}
+            {% endif %}
+          {% endfor %}
+          {% assign sub_categories = sub_categories | uniq | sort %}
+          {% capture category_url %}/categories/{{ category_name | slugify | url_encode }}/{% endcapture %}
+          {% assign category_url = category_url | relative_url %}
+          <li>
+            {% if sub_categories.size > 0 %}
+              <details open>
+                <summary>
+                  <span class="cat-link{% if page.url == category_url or page.categories[0] == category_name and page.layout == 'post' %} active{% endif %}">
+                    <i class="fas fa-chevron-right cat-toggle"></i>
+                    <a href="{{ category_url }}">{{ category_name }}</a>
+                    <span class="cat-count">{{ posts_of_category.size }}</span>
+                  </span>
+                </summary>
+                <ul>
+                  {% for sub_category in sub_categories %}
+                    {% capture sub_url %}/categories/{{ sub_category | slugify | url_encode }}/{% endcapture %}
+                    {% assign sub_url = sub_url | relative_url %}
+                    <li>
+                      <a class="cat-link{% if page.url == sub_url %} active{% endif %}" href="{{ sub_url }}">
+                        <i class="far fa-folder"></i>
+                        <span>{{ sub_category }}</span>
+                        <span class="cat-count">{{ site.categories[sub_category].size }}</span>
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% else %}
+              <a class="cat-link{% if page.url == category_url %} active{% endif %}" href="{{ category_url }}">
+                <i class="far fa-folder"></i>
+                <span>{{ category_name }}</span>
+                <span class="cat-count">{{ posts_of_category.size }}</span>
+              </a>
+            {% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
