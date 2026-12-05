@@ -2,7 +2,9 @@
 ---
 
 @use 'abstracts/variables' with (
-  $theme: '{{ site.theme_mode }}'
+  $theme: '{{ site.theme_mode }}',
+  $font-family-base: ('Noto Sans KR', 'Source Sans Pro', sans-serif),
+  $font-family-heading: ('Noto Serif KR', serif)
 );
 
 /* prettier-ignore */
@@ -91,5 +93,123 @@
 
   details[open] > summary .cat-toggle {
     transform: rotate(90deg);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * 따뜻한 종이 디자인
+ * 색은 아래 두 mixin에서 바꿀 수 있어요 (라이트 / 다크).
+ * ------------------------------------------------------------------ */
+@mixin paper-light {
+  --main-bg: #faf6ef;
+  --mask-bg: #d9cfc0;
+  --main-border-color: #ece2d2;
+  --text-color: #3b342c;
+  --text-muted-color: #8a7d6e;
+  --heading-color: #2b2118;
+  --label-color: #6b5f52;
+  --blockquote-border-color: #e3d5bf;
+  --blockquote-text-color: #7a6d5f;
+  --link-color: #b5562f;
+  --link-underline-color: #e8d3c4;
+  --button-bg: #fffdf8;
+  --btn-border-color: #ece2d2;
+  --menu-bg: #fffdf8;
+  --site-title-color: #2b2118;
+  --site-subtitle-color: #8a7d6e;
+  --sidebar-bg: #f1e8d9;
+  --sidebar-border-color: #e6dac6;
+  --sidebar-muted-color: #5e5144;
+  --sidebar-active-color: #b5562f;
+  --sidebar-hover-bg: rgb(181 86 47 / 10%);
+  --sidebar-btn-bg: #fffdf8;
+  --sidebar-btn-color: #8a7d6e;
+  --avatar-border-color: #fffdf8;
+  --topbar-bg: rgb(250 246 239 / 85%);
+  --search-border-color: #ece2d2;
+  --post-list-text-color: #6b5f52;
+  --btn-paginator-hover-color: var(--sidebar-bg);
+  --card-bg: #fffdf8;
+  --card-hover-bg: #f6eee1;
+  --card-border: #ece2d2;
+}
+
+@mixin paper-dark {
+  --main-bg: #1f1b17;
+  --mask-bg: #3a322a;
+  --main-border-color: #332b24;
+  --text-color: #cfc6ba;
+  --text-muted-color: #998c7d;
+  --heading-color: #ece3d6;
+  --label-color: #b5a998;
+  --blockquote-border-color: #4a3f34;
+  --blockquote-text-color: #a89b8b;
+  --link-color: #e08a5f;
+  --link-underline-color: #5a4334;
+  --button-bg: #26211c;
+  --btn-border-color: #3a322a;
+  --menu-bg: #26211c;
+  --site-title-color: #ece3d6;
+  --site-subtitle-color: #998c7d;
+  --sidebar-bg: #191612;
+  --sidebar-border-color: #2b251f;
+  --sidebar-muted-color: #a89b8b;
+  --sidebar-active-color: #e08a5f;
+  --sidebar-hover-bg: rgb(224 138 95 / 12%);
+  --sidebar-btn-bg: #26211c;
+  --sidebar-btn-color: #998c7d;
+  --avatar-border-color: #3a322a;
+  --topbar-bg: rgb(31 27 23 / 85%);
+  --search-border-color: #3a322a;
+  --post-list-text-color: #b5a998;
+  --btn-paginator-hover-color: var(--sidebar-bg);
+  --card-bg: #26211c;
+  --card-hover-bg: #2e2822;
+  --card-border: #3a322a;
+}
+
+:root[data-mode='light'] {
+  @include paper-light;
+}
+
+:root[data-mode='dark'] {
+  @include paper-dark;
+}
+
+:root:not([data-mode]) {
+  @media (prefers-color-scheme: light) {
+    @include paper-light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    @include paper-dark;
+  }
+}
+
+h1,
+h2,
+h3,
+#sidebar .site-title {
+  letter-spacing: -0.3px;
+}
+
+#sidebar .site-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.6rem;
+}
+
+#post-list .card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border) !important;
+  border-radius: 4px;
+  box-shadow: none !important;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--link-color) !important;
+  }
+
+  .card-title {
+    font-size: 1.35rem;
   }
 }
